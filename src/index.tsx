@@ -14,7 +14,7 @@
  */
 
 import { useState } from 'react';
-import { Shell, MODULES, type ModuleKey } from './components/Shell';
+import { Shell, type ModuleKey } from './components/Shell';
 import { Overview } from './modules/Overview';
 import { Tenants } from './modules/Tenants';
 import { Users } from './modules/Users';

@@ -99,11 +99,14 @@ export function createDemoAdapter(product: { key: string; name: string; logo?: s
       export: async () => ({ url: 'data:text/csv;base64,YXVkaXQK' }),
     },
     billing: {
-      get: async () => ({ plan: 'government', status: 'active', renewsAt: daysAgo(-365), amountTzs: 0, seats: 60, usageMeters: [
-        { key: 'apps', label: 'Applications filed', used: 1247, included: 100000, unit: 'apps' },
-        { key: 'api',  label: 'API calls',          used: 482_103, included: 5_000_000, unit: 'calls' },
-        { key: 'storage', label: 'Storage',         used: 18, included: 500, unit: 'GB' },
-      ] }) as Promise<BillingState>,
+      get: async (): Promise<BillingState> => ({
+        plan: 'government', status: 'active', renewsAt: daysAgo(-365), amountTzs: 0, seats: 60,
+        usageMeters: [
+          { key: 'apps', label: 'Applications filed', used: 1247, included: 100000, unit: 'apps' },
+          { key: 'api',  label: 'API calls',          used: 482_103, included: 5_000_000, unit: 'calls' },
+          { key: 'storage', label: 'Storage',         used: 18, included: 500, unit: 'GB' },
+        ],
+      }),
       invoices: async () => [
         { id: 'INV-2026-006', date: daysAgo(20), amountTzs: 0, status: 'paid (gov grant)' },
         { id: 'INV-2026-005', date: daysAgo(50), amountTzs: 0, status: 'paid (gov grant)' },
@@ -121,16 +124,16 @@ export function createDemoAdapter(product: { key: string; name: string; logo?: s
       cancel: async (bid) => { const b = BROADCASTS.find(x => x.id === bid); if (b) b.status = 'draft'; },
     },
     exports: {
-      list: async () => [{ id: 'ex_1', kind: 'audit-full-history', requestedAt: daysAgo(1), requestedBy: 'Mwajuma Lyimo', status: 'ready', downloadUrl: '#', bytes: 4_200_000 }] as ExportJob[],
-      request: async (kind) => ({ id: 'ex_' + id(), kind, requestedAt: now(), requestedBy: 'You', status: 'queued' }) as ExportJob,
+      list: async (): Promise<ExportJob[]> => [{ id: 'ex_1', kind: 'audit-full-history', requestedAt: daysAgo(1), requestedBy: 'Mwajuma Lyimo', status: 'ready', downloadUrl: '#', bytes: 4_200_000 }],
+      request: async (kind): Promise<ExportJob> => ({ id: 'ex_' + id(), kind, requestedAt: now(), requestedBy: 'You', status: 'queued' }),
     },
     branding: {
-      get: async () => ({ tenantId: 'tn_brela', primaryColor: '#1a7c3a', customDomain: 'haki.brela.go.tz' }) as BrandingConfig,
-      update: async (tid, patch) => ({ tenantId: tid || 'tn_brela', primaryColor: '#1a7c3a', ...patch }) as BrandingConfig,
+      get: async (): Promise<BrandingConfig> => ({ tenantId: 'tn_brela', primaryColor: '#1a7c3a', customDomain: 'haki.brela.go.tz' }),
+      update: async (tid, patch): Promise<BrandingConfig> => ({ tenantId: tid || 'tn_brela', primaryColor: '#1a7c3a', ...patch }),
     },
     compliance: {
-      get: async () => ({ dataResidency: 'Tanzania — TIB Dar es Salaam DC', retentionDays: 2555, consentLedgerCount: 8_412, lastAudit: daysAgo(40), dpoEmail: 'dpo@laetoli.tz' }) as ComplianceState,
-      updateRetention: async (days) => ({ dataResidency: 'Tanzania — TIB Dar es Salaam DC', retentionDays: days, consentLedgerCount: 8_412, lastAudit: daysAgo(40), dpoEmail: 'dpo@laetoli.tz' }) as ComplianceState,
+      get: async (): Promise<ComplianceState> => ({ dataResidency: 'Tanzania — TIB Dar es Salaam DC', retentionDays: 2555, consentLedgerCount: 8_412, lastAudit: daysAgo(40), dpoEmail: 'dpo@laetoli.tz' }),
+      updateRetention: async (days): Promise<ComplianceState> => ({ dataResidency: 'Tanzania — TIB Dar es Salaam DC', retentionDays: days, consentLedgerCount: 8_412, lastAudit: daysAgo(40), dpoEmail: 'dpo@laetoli.tz' }),
     },
     health: {
       snapshot: async () => HEALTH,
