@@ -1,0 +1,27 @@
+{
+  "name": "@laetoli/admin",
+  "version": "0.1.0",
+  "description": "Canonical admin shell + 12-module dashboard for every Laetoli product. CargoLink-grade workflows, organic and intuitive — institutional buyers manage their own tenants without confusion.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nooher/laetoli-admin.git"
+  },
+  "type": "module",
+  "main": "./src/index.tsx",
+  "exports": {
+    ".": "./src/index.tsx",
+    "./styles.css": "./src/styles.css"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18",
+    "react-router-dom": ">=6"
+  },
+  "author": "Dr. Ally A. Nooher, MD, MPS-HIT — Laetoli (T) Ltd",
+  "keywords": ["admin", "dashboard", "rbac", "saas", "tenant-management", "laetoli", "tanzania"]
+}

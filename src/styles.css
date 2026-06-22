@@ -1,0 +1,99 @@
+/* @laetoli/admin — base styles. Host products override colors via CSS variables. */
+
+:root {
+  --la-bg:        #f6f5f1;
+  --la-panel:     #ffffff;
+  --la-panel-2:   #fbfaf6;
+  --la-line:      #e6e2d8;
+  --la-text:      #1f1d18;
+  --la-muted:     #6a6760;
+  --la-strong:    #0f0d09;
+  --la-accent:    #1a7c3a;
+  --la-accent-2:  #fcd116;
+  --la-warn:      #c2410c;
+  --la-danger:    #b91c1c;
+  --la-ok:        #1a7c3a;
+  --la-amber:     #b45309;
+  --la-radius:    14px;
+  --la-radius-sm: 10px;
+  --la-shadow:    0 1px 0 rgba(15,13,9,0.04), 0 12px 32px -16px rgba(15,13,9,0.18);
+  --la-font:      -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+}
+
+.la-admin { font-family: var(--la-font); color: var(--la-text); background: var(--la-bg); min-height: 100vh; display: grid; grid-template-columns: 256px 1fr; }
+.la-admin * { box-sizing: border-box; }
+
+/* Sidebar */
+.la-sidebar { background: var(--la-panel); border-right: 1px solid var(--la-line); padding: 18px 14px 22px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.la-sidebar h1 { font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--la-muted); margin: 0 6px 10px; font-weight: 600; }
+.la-sidebar h2 { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--la-muted); margin: 18px 6px 6px; font-weight: 600; }
+.la-side-brand { display: flex; align-items: center; gap: 10px; padding: 0 4px 12px; border-bottom: 1px solid var(--la-line); margin-bottom: 10px; }
+.la-side-brand .dot { width: 26px; height: 26px; border-radius: 7px; background: var(--la-accent); display: grid; place-items: center; color: white; font-weight: 700; font-size: 13px; }
+.la-side-brand .name { font-weight: 600; font-size: 15px; }
+.la-side-brand .sub { font-size: 11px; color: var(--la-muted); }
+.la-nav { display: flex; flex-direction: column; gap: 1px; }
+.la-nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: var(--la-radius-sm); color: var(--la-text); text-decoration: none; font-size: 14px; cursor: pointer; border: none; background: none; text-align: left; width: 100%; }
+.la-nav-item:hover { background: var(--la-panel-2); }
+.la-nav-item.on { background: var(--la-accent); color: white; font-weight: 500; }
+.la-nav-ic { width: 18px; height: 18px; display: grid; place-items: center; flex-shrink: 0; }
+
+/* Main */
+.la-main { padding: 28px 36px 80px; max-width: 1200px; }
+.la-h1 { font-size: 26px; font-weight: 600; margin: 0 0 4px; color: var(--la-strong); letter-spacing: -0.01em; }
+.la-sub { color: var(--la-muted); font-size: 14px; margin: 0 0 22px; }
+
+/* Cards */
+.la-card { background: var(--la-panel); border: 1px solid var(--la-line); border-radius: var(--la-radius); padding: 18px; box-shadow: var(--la-shadow); }
+.la-card + .la-card { margin-top: 14px; }
+.la-card-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.la-card-t { font-size: 15px; font-weight: 600; color: var(--la-strong); }
+.la-card-d { font-size: 12.5px; color: var(--la-muted); margin: -8px 0 12px; }
+
+/* Tables */
+.la-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.la-table th { text-align: left; font-weight: 600; color: var(--la-muted); padding: 8px 10px; border-bottom: 1px solid var(--la-line); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.la-table td { padding: 12px 10px; border-bottom: 1px solid var(--la-line); }
+.la-table tr:last-child td { border-bottom: none; }
+.la-table tr:hover td { background: var(--la-panel-2); }
+.la-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Badges */
+.la-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 500; letter-spacing: 0.01em; }
+.la-badge.green { background: #e8f5ec; color: var(--la-ok); }
+.la-badge.amber { background: #fff4e0; color: var(--la-amber); }
+.la-badge.red   { background: #fce8e8; color: var(--la-danger); }
+.la-badge.gray  { background: #f0eee8; color: var(--la-muted); }
+
+/* Buttons */
+.la-btn { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: var(--la-radius-sm); border: 1px solid var(--la-line); background: var(--la-panel); color: var(--la-text); font-size: 13.5px; font-weight: 500; cursor: pointer; transition: 0.12s; }
+.la-btn:hover { border-color: var(--la-text); }
+.la-btn.primary { background: var(--la-accent); border-color: var(--la-accent); color: white; }
+.la-btn.primary:hover { background: var(--la-strong); border-color: var(--la-strong); }
+.la-btn.danger { color: var(--la-danger); border-color: #f5c8c8; }
+.la-btn.danger:hover { background: #fce8e8; }
+.la-btn.ghost { border-color: transparent; }
+.la-row { display: flex; gap: 8px; align-items: center; }
+.la-row.end { justify-content: flex-end; }
+
+/* Forms */
+.la-field { display: block; margin-bottom: 14px; }
+.la-field-l { display: block; font-size: 12.5px; font-weight: 500; color: var(--la-muted); margin-bottom: 5px; }
+.la-input, .la-select, .la-textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--la-line); border-radius: var(--la-radius-sm); background: var(--la-panel); font-size: 14px; font-family: var(--la-font); color: var(--la-text); }
+.la-input:focus, .la-select:focus, .la-textarea:focus { outline: 2px solid var(--la-accent); outline-offset: -1px; border-color: var(--la-accent); }
+.la-textarea { resize: vertical; min-height: 80px; }
+
+/* Empty states */
+.la-empty { padding: 40px 20px; text-align: center; color: var(--la-muted); }
+.la-empty-t { font-size: 15px; color: var(--la-text); font-weight: 600; margin-bottom: 6px; }
+
+/* Section grid */
+.la-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.la-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 980px) { .la-grid-2, .la-grid-3 { grid-template-columns: 1fr; } .la-admin { grid-template-columns: 1fr; } .la-sidebar { position: relative; height: auto; } }
+
+/* Stat */
+.la-stat-v { font-size: 26px; font-weight: 600; color: var(--la-strong); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.la-stat-l { font-size: 12.5px; color: var(--la-muted); margin-top: 2px; }
+
+/* Subtle code/key prefix */
+.la-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; background: var(--la-panel-2); padding: 2px 6px; border-radius: 4px; }
